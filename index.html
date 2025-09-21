@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisAI Command Center - Real-Time Crisis Intelligence</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <meta name="description" content="Real-time crisis intelligence and misinformation prevention system">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚨</text></svg>">
+</head>
+<body>
+    <header class="header">
+        <h1>🚨 CrisisAI Command Center</h1>
+        <p>Real-Time Crisis Intelligence & Misinformation Prevention System</p>
+    </header>
+
+    <main class="container">
+        <!-- Statistics Dashboard -->
+        <section class="stats" aria-label="System Statistics">
+            <div class="stat-card">
+                <div class="stat-number" id="detectionTime">0.3s</div>
+                <div class="stat-label">Avg Detection Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="postsAnalyzed">1,247</div>
+                <div class="stat-label">Posts Analyzed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="misinformationStopped">23</div>
+                <div class="stat-label">Misinformation Stopped</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="accuracyRate">94.7%</div>
+                <div class="stat-label">Accuracy Rate</div>
+            </div>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="control-panel" aria-label="Crisis Simulation Controls">
+            <h2>Crisis Simulation Control</h2>
+            <div class="button-group">
+                <button class="btn primary" onclick="simulateCrisis()">🌪️ Simulate Crisis</button>
+                <button class="btn warning" onclick="addMisinformation()">⚠️ Add Misinformation</button>
+                <button class="btn secondary" onclick="clearFeeds()">🔄 Clear Feeds</button>
+            </div>
+        </section>
+
+        <!-- Main Dashboard -->
+        <section class="dashboard" aria-label="Main Dashboard">
+            <div class="card">
+                <h3>📡 Real-Time Crisis Feed</h3>
+                <div class="feed" id="crisisFeed" role="log" aria-live="polite">
+                    <div class="feed-item verified">
+                        <div class="feed-timestamp">2 minutes ago</div>
+                        <div class="feed-content">Weather Service: Hurricane Category 2 approaching Miami coast. Expected landfall in 6 hours.</div>
+                        <div class="feed-status">✅ VERIFIED - Official Source</div>
+                    </div>
+                    <div class="feed-item warning">
+                        <div class="feed-timestamp">5 minutes ago</div>
+                        <div class="feed-content">Social Media Alert: Reports of flooding in downtown Miami increasing rapidly.</div>
+                        <div class="feed-status">⚠️ ANALYZING - Cross-referencing sources</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🗺️ Crisis Location Map</h3>
+                <div class="crisis-map" role="img" aria-label="Crisis location visualization">
+                    <div class="crisis-indicator" style="top: 60%; left: 30%;" title="Crisis location 1"></div>
+                    <div class="crisis-indicator" style="top: 40%; left: 70%;" title="Crisis location 2"></div>
+                    <span>🌍 Real-Time Crisis Tracking</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Analysis Panel -->
+        <section class="card" aria-label="AI Analysis Dashboard">
+            <h3>🤖 AI Analysis Dashboard</h3>
+            <canvas id="analysisChart" width="400" height="200" aria-label="Real-time analysis chart"></canvas>
+        </section>
+
+        <!-- Predictions Panel -->
+        <section class="prediction-panel" aria-label="Crisis Predictions">
+            <h3>🔮 Crisis Prediction Engine</h3>
+            <div class="prediction-item">
+                <strong>Escalation Forecast:</strong> Crisis intensity expected to peak in 4-6 hours based on social media sentiment and weather data.
+            </div>
+            <div class="prediction-item">
+                <strong>Resource Recommendation:</strong> Deploy 15 additional ambulances to Zone 3, expect 40% increase in emergency calls.
+            </div>
+            <div class="prediction-item">
+                <strong>Misinformation Risk:</strong> HIGH - False evacuation routes detected, counter-messaging deployed automatically.
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 20px; color: rgba(255,255,255,0.7);">
+        <p>&copy; 2024 CrisisAI Command Center - Built for Pathway X Iota Cluster IIT Ropar Hackathon</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
