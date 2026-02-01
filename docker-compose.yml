@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  crisisai-backend:
+    build: .
+    container_name: crisisai-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEBUG=False
+      - DATABASE_URL=sqlite+aiosqlite:///./data/crisisai.db
+      - INGESTION_INTERVAL_SECONDS=10
+      - MAX_EVENTS_PER_CYCLE=3
+      - MISINFORMATION_THRESHOLD=0.6
+      - SEVERITY_ESCALATION_THRESHOLD=7.0
+      - WS_MAX_CONNECTIONS=100
+      - WS_HEARTBEAT_INTERVAL=30
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  crisisai-frontend:
+    image: nginx:alpine
+    container_name: crisisai-frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    restart: unless-stopped
+    depends_on:
+      - crisisai-backend
+
+volumes:
+  data:
+    driver: local

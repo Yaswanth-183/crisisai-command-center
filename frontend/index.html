@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrisisAI Command Center v2.1</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Leaflet.js for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="grid-background"></div>
+    <div class="vignette"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">⚠</div>
+                    <div class="logo-text">
+                        <h1>CRISIS<span>AI</span></h1>
+                        <p>COMMAND CENTER v2.1</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <div class="status-bar">
+                    <div class="status-item">
+                        <span class="status-label">SYSTEM</span>
+                        <span class="status-value" id="system-status">OPERATIONAL</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">THREAT LEVEL</span>
+                        <span class="status-value threat-level" id="threat-level">LOW</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">ACTIVE EVENTS</span>
+                        <span class="status-value" id="active-events">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="connection-status" id="connection-status">
+                    <div class="pulse-dot"></div>
+                    <span>CONNECTING...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-page="dashboard">
+                <span class="tab-icon">📊</span>
+                <span class="tab-label">Dashboard</span>
+            </button>
+            <button class="nav-tab" data-page="alerts" id="alerts-tab">
+                <span class="tab-icon">🚨</span>
+                <span class="tab-label">Critical Alerts</span>
+                <span class="alert-badge" id="alert-badge">0</span>
+            </button>
+            <button class="nav-tab" data-page="live-news">
+                <span class="tab-icon">📰</span>
+                <span class="tab-label">Live News</span>
+            </button>
+            <button class="nav-tab" data-page="analytics">
+                <span class="tab-icon">📈</span>
+                <span class="tab-label">Analytics</span>
+            </button>
+            <button class="nav-tab" data-page="map">
+                <span class="tab-icon">🗺️</span>
+                <span class="tab-label">Crisis Map</span>
+            </button>
+            <button class="nav-tab" data-page="settings">
+                <span class="tab-icon">⚙️</span>
+                <span class="tab-label">Settings</span>
+            </button>
+        </nav>
+        
+        <!-- Page Container -->
+        <div id="page-container">
+            <!-- Dashboard Page -->
+            <div class="page active" id="page-dashboard">
+                <main class="main-content">
+                    <!-- Situation Summary Panel -->
+                    <section class="situation-panel">
+                        <div class="panel-header">
+                            <h2>SITUATION SUMMARY</h2>
+                            <div class="panel-controls">
+                                <button class="icon-btn" onclick="refreshSummary()" title="Refresh">↻</button>
+                            </div>
+                        </div>
+                        <div class="panel-content">
+                            <div id="situation-summary" class="situation-text">
+                                Initializing crisis monitoring systems...
+                            </div>
+                            <div class="summary-stats">
+                                <div class="stat-box">
+                                    <div class="stat-value" id="stat-total">0</div>
+                                    <div class="stat-label">Total Events</div>
+                                </div>
+                                <div class="stat-box escalated">
+                                    <div class="stat-value" id="stat-escalated">0</div>
+                                    <div class="stat-label">Escalated</div>
+                                </div>
+                                <div class="stat-box severity">
+                                    <div class="stat-value" id="stat-severity">0.0</div>
+                                    <div class="stat-label">Avg Severity</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Crisis Events Feed -->
+                    <section class="events-panel">
+                        <div class="panel-header">
+                            <h2>LIVE CRISIS FEED</h2>
+                            <div class="panel-controls">
+                                <button class="filter-btn active" data-filter="all">ALL</button>
+                                <button class="filter-btn" data-filter="escalated">ESCALATED</button>
+                                <button class="filter-btn" data-filter="high-severity">HIGH SEVERITY</button>
+                            </div>
+                        </div>
+                        <div class="panel-content">
+                            <div id="events-container" class="events-container">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📡</div>
+                                    <p>Monitoring all crisis channels...</p>
+                                    <p class="empty-subtitle">Events will appear here in real-time</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Statistics Dashboard -->
+                    <section class="stats-dashboard">
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <div class="card-icon">🔴</div>
+                                <div class="card-content">
+                                    <div class="card-value" id="dashboard-critical">0</div>
+                                    <div class="card-label">Critical Events</div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-icon">⚠️</div>
+                                <div class="card-content">
+                                    <div class="card-value" id="dashboard-misinformation">0</div>
+                                    <div class="card-label">Misinformation Flags</div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-icon">🌍</div>
+                                <div class="card-content">
+                                    <div class="card-value" id="dashboard-locations">0</div>
+                                    <div class="card-label">Affected Locations</div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-icon">📊</div>
+                                <div class="card-content">
+                                    <div class="card-value" id="dashboard-sources">3</div>
+                                    <div class="card-label">Active Sources</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+
+            <!-- CRITICAL ALERTS PAGE (NEW - Replaces Modal) -->
+            <div class="page" id="page-alerts">
+                <div class="page-header">
+                    <h2>🚨 CRITICAL ALERTS</h2>
+                    <div class="alert-controls">
+                        <button class="btn btn-secondary" onclick="clearAllAlerts()">Clear All</button>
+                        <button class="btn btn-primary" onclick="acknowledgeAllAlerts()">Acknowledge All</button>
+                    </div>
+                </div>
+                <div class="alerts-container" id="alerts-container">
+                    <div class="empty-state">
+                        <div class="empty-icon">✅</div>
+                        <p>No Critical Alerts</p>
+                        <p class="empty-subtitle">Critical escalated events will appear here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live News Page -->
+            <div class="page" id="page-live-news">
+                <div class="page-header">
+                    <h2>🌍 LIVE WORLD NEWS</h2>
+                    <div class="news-controls">
+                        <button class="btn btn-primary" onclick="refreshRealNews()">↻ Refresh News</button>
+                    </div>
+                </div>
+                <div class="news-grid" id="news-grid">
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading live news...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Page -->
+            <div class="page" id="page-analytics">
+                <div class="page-header">
+                    <h2>📈 ANALYTICS & INSIGHTS</h2>
+                </div>
+                <div class="analytics-grid">
+                    <div class="chart-panel">
+                        <div class="panel-header">
+                            <h3>Event Severity Distribution</h3>
+                        </div>
+                        <div class="panel-content">
+                            <canvas id="severity-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-panel">
+                        <div class="panel-header">
+                            <h3>Events by Type</h3>
+                        </div>
+                        <div class="panel-content">
+                            <canvas id="type-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-panel chart-panel-wide">
+                        <div class="panel-header">
+                            <h3>Event Timeline (Last 24 Hours)</h3>
+                        </div>
+                        <div class="panel-content">
+                            <canvas id="timeline-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-panel">
+                        <div class="panel-header">
+                            <h3>Source Reliability</h3>
+                        </div>
+                        <div class="panel-content">
+                            <canvas id="source-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Page -->
+            <div class="page" id="page-map">
+                <div class="page-header">
+                    <h2>🗺️ CRISIS LOCATIONS MAP</h2>
+                </div>
+                <div class="map-container">
+                    <div id="crisis-map" class="crisis-map"></div>
+                    <div class="map-sidebar">
+                        <h3>Active Locations</h3>
+                        <div id="location-list" class="location-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="page-settings">
+                <div class="page-header">
+                    <h2>⚙️ SYSTEM SETTINGS</h2>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h3>🔔 Alerts & Notifications</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="setting-auto-switch-alerts" checked>
+                                <span>Auto-switch to Alerts page for critical events</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="setting-sound-alerts">
+                                <span>Enable sound notifications</span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="setting-desktop-notifications">
+                                <span>Enable desktop notifications</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>📊 Data Display</h3>
+                        <div class="setting-item">
+                            <label>
+                                Events per page:
+                                <select id="setting-events-per-page">
+                                    <option value="10">10</option>
+                                    <option value="25" selected>25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>ℹ️ System Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Version:</span>
+                                <span class="info-value">2.1.0</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Backend:</span>
+                                <span class="info-value" id="backend-url">http://localhost:8000</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">WebSocket:</span>
+                                <span class="info-value" id="ws-status">Connected</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Database:</span>
+                                <span class="info-value">SQLite (Local)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <div class="setting-item">
+                            <button class="btn btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+                            <button class="btn btn-secondary" onclick="resetSettings()">🔄 Reset to Default</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <span class="footer-label">SOURCES:</span>
+                    <span class="source-badge active">SOCIAL MEDIA</span>
+                    <span class="source-badge active">NEWS FEEDS</span>
+                    <span class="source-badge active">WEATHER ALERTS</span>
+                    <span class="source-badge active">REAL NEWS API</span>
+                </div>
+                <div class="footer-section">
+                    <span class="footer-label">LAST UPDATE:</span>
+                    <span id="last-update">--:--:--</span>
+                </div>
+                <div class="footer-section">
+                    <span class="footer-text">© 2025 CrisisAI Command Center v2.1 | No Annoying Modals!</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="app-v2.1.js"></script>
+    <script src="crisis-map.js"></script>
+    <script src="analytics.js"></script>
+</body>
+</html>

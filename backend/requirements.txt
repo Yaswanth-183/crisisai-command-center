@@ -1,0 +1,25 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-dotenv==1.0.0
+
+# WebSocket & Async
+websockets==12.0
+python-multipart==0.0.6
+
+# Database
+sqlalchemy==2.0.25
+aiosqlite==0.19.0
+
+# GenAI (Using OpenAI-compatible API)
+openai==1.10.0
+
+# Data Processing
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dateutil==2.8.2
+aiohttp==3.9.1
+
+# Logging & Monitoring
+coloredlogs==15.0.1
+google-generativeai
