@@ -99,7 +99,7 @@ The application follows a frontend-backend architecture with AI-powered analysis
 | Artificial Intelligence | Google Gemini API |
 | External Data Sources | NewsAPI, The Guardian API |
 | Real-Time Communication | WebSockets |
-| Database | SQLite / MySQL |
+| Database |  MySQL |
 | Development Tools | Git, GitHub, VS Code |
 
 ## 🔄 Application Workflow
